@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le P'tit Laà - Restaurant & Bar à Sauvelade</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2C4A3E;        /* Vert Béarn / Sapin profond */
+            --primary-light: #3D6454;
+            --accent: #D4A373;         /* Ocre / Terracotta doux */
+            --accent-hover: #BC8A5F;
+            --bg-cream: #FAF7F2;       /* Fond crème chaleureux */
+            --bg-card: #FFFFFF;
+            --text-main: #2B2D2F;      /* Anthracite lisible */
+            --text-muted: #6C757D;
+            --border-color: #E6E1DA;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.4rem;
+            border-radius: 30px;
+            transition: var(--transition) !important;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(44, 74, 62, 0.2);
+        }
+
+        .btn-nav::after {
+            display: none !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            padding-top: 80px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(250,247,242,0.9) 0%, rgba(240,234,224,0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(212, 163, 115, 0.15);
+            color: var(--accent-hover);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(212, 163, 115, 0.3);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(212, 163, 115, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .rating-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stars {
+            color: #FFB800;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .rating-count {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .feature-item i {
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* --- SECTION BADGE / FEMALE OWNED --- */
+        .women-owned-badge {
+            margin-top: 1.5rem;
+            padding: 0.8rem 1rem;
+            background: #F4EFEA;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* --- SECTION ABOUT --- */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img-sub {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 55%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 6px solid var(--bg-cream);
+            box-shadow: var(--shadow);
+        }
+
+        .section-tag {
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .owners-card {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: white;
+            padding: 1.2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .owners-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            background-color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--bg-cream);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .menu-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            background: rgba(44, 74, 62, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-section {
+            background-color: var(--bg-cream);
+            position: relative;
+        }
+
+        .reviews-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 4rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: #E6E1DA;
+            line-height: 1;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.1rem;
+        }
+
+        .author-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- INFO & CONTACT --- */
+        .contact-section {
+            background-color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .info-card {
+            background: var(--bg-cream);
+            padding: 2.5rem;
+            border-radius: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-text p, .info-text a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .hours-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 4rem 2rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-about h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-about p {
+            color: rgba(255,255,255,0.7);
+            max-width: 350px;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0 auto;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-container, .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero {
+                padding-top: 100px;
+                padding-bottom: 3rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .about-img-sub {
+                display: none;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-utensils" style="font-size: 1.4rem; color: var(--accent);"></i>
+                Le P'tit Laà
+            </a>
+            <div class="mobile-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#a-propos">À propos</a></li>
+                <li><a href="#menu">Notre Menu</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Accès & Horaires</a></li>
+                <li><a href="tel:0559693546" class="btn-nav"><i class="fa-solid fa-phone"></i> 05 59 69 35 46</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="accueil">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-location-dot"></i> Sauvelade, Béarn
+                </div>
+                <h1 class="hero-title">Escale gourmande & conviviale</h1>
+                <p class="hero-subtitle">
+                    Au cœur du village de Sauvelade, Caro et Greg vous accueillent dans un cadre chaleureux. Une cuisine maison savoureuse préparée avec soin pour les riverains, voyageurs et pèlerins.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Découvrir le Menu</a>
+                    <a href="tel:0559693546" class="btn btn-outline"><i class="fa-solid fa-calendar-check"></i> Réserver une table</a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="rating-box">
+                    <div class="rating-score">4.6</div>
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <div class="rating-count">Basé sur <strong>183 avis Google</strong></div>
+                    </div>
+                </div>
+
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-euro-sign"></i>
+                        <span>Budget moyen : <strong>10 € – 20 €</strong> par personne</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-shop"></i>
+                        <span>Repas sur place & Vente à emporter</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-bed"></i>
+                        <span>Situé dans la même bâtisse que le gîte</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-clock" style="color: #2E7D32;"></i>
+                        <span>Ouvert aujourd'hui jusqu'à 14:30 · Rouvre à 18:00</span>
+                    </div>
+                </div>
+
+                <div class="women-owned-badge">
+                    <i class="fa-solid fa-venus" style="font-size: 1.1rem; color: #D4A373;"></i>
+                    Établissement identifié comme géré par une femme
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION À PROPOS -->
+    <section class="section" id="a-propos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Atmosphère du restaurant Le P'tit Laà" class="about-img-main">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Cuisine du chef" class="about-img-sub">
+                </div>
+                <div class="about-text">
+                    <span class="section-tag">Bienvenue chez nous</span>
+                    <h2 class="section-title">Une histoire de passion et de gourmandise</h2>
+                    <p>
+                        Installé au bord du ruisseau du Laà dans la charmante commune de Sauvelade, <strong>Le P'tit Laà</strong> est bien plus qu'un simple resto-bar : c'est un véritable lieu de vie, de rencontre et de partage.
+                    </p>
+                    <p>
+                        Tenu par un jeune couple passionné, <strong>Greg</strong> officie en cuisine pour vous concocter de bons petits plats généreux avec des produits de qualité, tandis que <strong>Caro</strong> vous accueille en salle avec un sourire et une bienveillance qui font toute la différence.
+                    </p>
+                    <p>
+                        Que vous soyez habitant du coin, visiteur d'un jour ou pèlerin en route sur le chemin de Saint-Jacques-de-Compostelle, poussés par la porte du gîte ou du restaurant, nous serons ravis de vous offrir une pause gourmande et revigorante.
+                    </p>
+
+                    <div class="owners-card">
+                        <div class="owners-avatar">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--primary); font-size: 1.1rem;">Caro & Greg</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Vos hôtes au P'tit Laà</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION MENU -->
+    <section class="section menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Carte & Spécialités</span>
+                <h2 class="section-title">Une cuisine authentique & généreuse</h2>
+                <p style="color: var(--text-muted);">Des formules du jour accessibles (10–20 €), cuisinées sur place avec amour et des ingrédients locaux soigneusement sélectionnés.</p>
+            </div>
+
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="filterMenu('all')">Tout le menu</button>
+                <button class="tab-btn" onclick="filterMenu('entrées')">Entrées</button>
+                <button class="tab-btn" onclick="filterMenu('plats')">Plats Principaux</button>
+                <button class="tab-btn" onclick="filterMenu('desserts')">Desserts & Douceurs</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Entrée 1 -->
+                <div class="menu-item" data-category="entrées">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" alt="Salade Béarnaise" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Salade Gourmande du Laà</h3>
+                            <span class="menu-price">8,50 €</span>
+                        </div>
+                        <p class="menu-desc">Salade fraîche, gésiers confits tièdes, pignons de pin, copeaux de Brebis et vinaigrette au miel du Béarn.</p>
+                        <span class="menu-tag">Spécialité Locale</span>
+                    </div>
+                </div>
+
+                <!-- Entrée 2 -->
+                <div class="menu-item" data-category="entrées">
+                    <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80" alt="Velouté de saison" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Velouté de Saison des Pèlerins</h3>
+                            <span class="menu-price">6,50 €</span>
+                        </div>
+                        <p class="menu-desc">Soupe réconfortante de légumes du potager, crème fouettée aux herbes et croûtons maison aillés.</p>
+                        <span class="menu-tag">Fait Maison</span>
+                    </div>
+                </div>
+
+                <!-- Plat 1 -->
+                <div class="menu-item" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Confit de Canard" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Confit de Canard Croustillant</h3>
+                            <span class="menu-price">14,50 €</span>
+                        </div>
+                        <p class="menu-desc">Cuisse de canard confite, pommes de terre sarladaises persillées et persillade d'antan.</p>
+                        <span class="menu-tag">Incontournable</span>
+                    </div>
+                </div>
+
+                <!-- Plat 2 -->
+                <div class="menu-item" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80" alt="Burger du P'tit Laà" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Le Burger du P'tit Laà</h3>
+                            <span class="menu-price">13,90 €</span>
+                        </div>
+                        <p class="menu-desc">Steak haché de bœuf français, fromage de brebis, confit d'oignons douceur, sauce maison, frites fraîches.</p>
+                        <span class="menu-tag">Coup de Cœur</span>
+                    </div>
+                </div>
+
+                <!-- Plat 3 -->
+                <div class="menu-item" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" alt="Poisson du marché" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Pavé de Truite des Pyrénées</h3>
+                            <span class="menu-price">15,00 €</span>
+                        </div>
+                        <p class="menu-desc">Truite poêlée sur peau, émulsion au citron vert et mousseline de carottes au cumin.</p>
+                        <span class="menu-tag">Pêche Locale</span>
+                    </div>
+                </div>
+
+                <!-- Dessert 1 -->
+                <div class="menu-item" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Gâteau Basque" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Gâteau Basque Artisanal</h3>
+                            <span class="menu-price">5,50 €</span>
+                        </div>
+                        <p class="menu-desc">La tradition régionale servie avec sa boule de glace à la vanille bourbon.</p>
+                        <span class="menu-tag">Tradition</span>
+                    </div>
+                </div>
+
+                <!-- Dessert 2 -->
+                <div class="menu-item" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=600&q=80" alt="Mousse au chocolat" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Mousse Chocolat à l'Ancienne</h3>
+                            <span class="menu-price">5,00 €</span>
+                        </div>
+                        <p class="menu-desc">Recette familiale au chocolat noir intense 70%, éclat de noisettes torréfiées.</p>
+                        <span class="menu-tag">Gourmand</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION AVIS -->
+    <section class="section reviews-section" id="avis">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Avis Clientèle</span>
+                <h2 class="section-title">Ce que disent nos visiteurs</h2>
+                <p style="color: var(--text-muted);">Avec une note moyenne de <strong>4.6/5 sur 183 avis</strong>, la satisfaction de nos clients est notre plus belle récompense.</p>
+            </div>
+
+            <div class="reviews-slider">
+                <!-- Avis 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="stars" style="margin-bottom: 1rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">
+                            Si vous passez dans le coin ou que vous êtes à proximité, n’hésitez surtout pas : ce petit restaurant vaut vraiment le détour ! L’accueil des deux gérants est chaleureux, souriant et d’une grande gentillesse.
+                        </p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">L</div>
+                        <div class="author-info">
+                            <h4>Laur '</h4>
+                            <span>Local Guide · Visité en Mai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="stars" style="margin-bottom: 1rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">
+                            Très bon resto bar au village, il est dans la même bâtisse que le gîte. Très bonne cuisine préparée avec soin, délicieuse. Resto tenu par un jeune couple, il est le chef cuisinier et son épouse sert les clients avec soin.
+                        </p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar" style="background-color: var(--primary);">S</div>
+                        <div class="author-info">
+                            <h4>Sand Tief</h4>
+                            <span>Local Guide · Visité en Juillet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="stars" style="margin-bottom: 1rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">
+                            Une excellente adresse ! Merci à Caro et Greg pour leur accueil chaleureux. Cuisine délicieuse, produits de qualité et ambiance conviviale. Nous nous sommes régalés, à très bientôt !
+                        </p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar" style="background-color: #3D6454;">T</div>
+                        <div class="author-info">
+                            <h4>Twitch Valeforee</h4>
+                            <span>Avis Google · Visité en Juin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT & ACCÈS -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Où nous trouver</span>
+                <h2 class="section-title">Horaires & Localisation</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="info-card">
+                    <!-- Adresse -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Adresse</h4>
+                            <p>64 Camin de Gaston lo Cortzat<br>64150 Sauvelade, France</p>
+                            <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.2rem;">Code Plus : 97WV+25 Sauvelade</p>
+                        </div>
+                    </div>
+
+                    <!-- Téléphone -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Téléphone & Réservations</h4>
+                            <p><a href="tel:0559693546" style="color: var(--primary); font-weight: 700;">05 59 69 35 46</a></p>
+                            <p style="font-size: 0.85rem;">N'hésitez pas à appeler pour réserver votre table.</p>
+                        </div>
+                    </div>
+
+                    <!-- Horaires -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="info-text" style="width: 100%;">
+                            <h4>Horaires d'ouverture</h4>
+                            <ul class="hours-list">
+                                <li><span>Lundi - Samedi :</span> <strong>11:30 - 14:30 | 18:00 - 22:00</strong></li>
+                                <li><span>Dimanche :</span> <strong>11:30 - 15:00</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Services -->
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-concierge-bell"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Services disponibles</h4>
+                            <p>✔️ Repas sur place &nbsp; | &nbsp; ✔️ Vente à emporter &nbsp; | &nbsp; ❌ Livraison</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Google Maps -->
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.62388162234!2d-0.7073489234855018!3d43.32212997112002!2m3!1f0!0f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd56353f86d63e05%3A0x6b1b5e1e0a81181!2sSauvelade!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Le P'tit Laà</h3>
+                <p>Votre restaurant bar et étape de charme à Sauvelade. Une cuisine sincère, un accueil comme à la maison tenu avec soin par Caro et Greg.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="tel:0559693546" class="social-btn" aria-label="Téléphone"><i class="fa-solid fa-phone"></i></a>
+                    <a href="#contact" class="social-btn" aria-label="Localisation"><i class="fa-solid fa-map-pin"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#a-propos">À propos</a></li>
+                    <li><a href="#menu">Notre Menu</a></li>
+                    <li><a href="#avis">Avis Clients</a></li>
+                    <li><a href="#contact">Contact & Horaires</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Restaurant Bar</a></li>
+                    <li><a href="#">Accès Gîte</a></li>
+                    <li><a href="#">Accueil Pèlerins</a></li>
+                    <li><a href="#">Plats à Emporter</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Le P'tit Laà - Sauvelade. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTEGRATED -->
+    <script>
+        // Menu Mobile Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Fermer le menu mobile lors d'un clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Filtrage des éléments du menu
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            const items = document.querySelectorAll('.menu-item');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
